@@ -1,0 +1,116 @@
+/* Tab System */
+.tab-content {
+    display: none;
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Tab Specific Enhancements */
+#dashboard-tab {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+#inventory-tab,
+#sales-tab,
+#customers-tab,
+#reports-tab {
+    animation: slideInRight 0.4s ease-out;
+}
+
+/* Inventory Tab Styles */
+#inventory-tab .content-card {
+    min-height: 500px;
+}
+
+/* Sales Tab Styles */
+#sales-tab .item-amount {
+    font-size: var(--text-lg);
+}
+
+/* Customers Tab Styles */
+#customers-tab .data-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.customer-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--primary-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: var(--text-lg);
+    flex-shrink: 0;
+}
+
+/* Reports Tab Enhancements */
+#reports-tab .report-card {
+    position: relative;
+}
+
+.report-card .btn {
+    margin-top: auto;
+}
+
+/* Mobile Tab Improvements */
+@media (max-width: 768px) {
+    .tab-content {
+        animation: none;
+    }
+    
+    #inventory-tab .content-card,
+    #sales-tab .content-card,
+    #customers-tab .content-card {
+        min-height: 400px;
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .tab-content {
+        border: 1px solid currentColor;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .tab-content {
+        animation: none;
+    }
+    
+    .stat-card,
+    .report-card,
+    .data-item {
+        transition: none;
+    }
+}
